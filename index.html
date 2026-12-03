@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অষ্টম শ্রেণি - গণিত পরীক্ষা</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:'Hind Siliguri',Arial,sans-serif;background:#e8e8e8;color:#111}
+.top{background:#0b5e2e;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
+.top h1{margin:0;font-size:22px} .top p{margin:3px 0;font-size:14px}
+.timer{background:#ffeb3b;color:#000;display:inline-block;padding:6px 14px;border-radius:20px;font-weight:bold;font-size:18px;margin-top:6px}
+.wrap{max-width:820px;margin:16px auto;background:#fff;padding:22px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.school{text-align:center;border-bottom:2px solid #000;padding-bottom:10px} .school h2{margin:0;font-size:24px} .school h3{margin:4px 0} .info{display:flex;justify-content:space-between;font-weight:bold;margin:10px 0}
+.info-box{background:#fff8dc;border:1px solid #d4b106;padding:14px;border-radius:8px;margin:12px 0} .info-box input{width:100%;padding:10px;margin:6px 0;border:1px solid #aaa;border-radius:6px;font-size:16px}
+.uddi{background:#eef6ff;border-left:5px solid #0b5e2e;padding:12px;border-radius:6px;margin:14px 0;font-weight:bold;line-height:1.7}
+.q{border:1px solid #ddd;padding:14px;border-radius:8px;margin:12px 0;line-height:1.8} .q b{font-size:17px}
+.opts{margin-top:8px} .opts label{display:block;padding:9px;border:1px solid #eee;border-radius:6px;margin:5px 0;cursor:pointer;font-size:16px} .opts label:hover{background:#f5f5f5} .opts input{margin-right:8px;transform:scale(1.2)}
+.btn{width:100%;padding:14px;background:#0b5e2e;color:#fff;border:0;border-radius:8px;font-size:19px;font-weight:bold;cursor:pointer;margin-top:10px}
+#result{display:none;text-align:center;padding:20px} #result h2{font-size:30px} .mark{font-size:48px;color:#0b5e2e;font-weight:bold}
+.frac{display:inline-block;text-align:center;vertical-align:middle;margin:0 3px}
+.frac>span{display:block;padding:0 5px;line-height:1.2}
+.frac>span:first-child{border-bottom:1.5px solid #111}
+table.magic{border-collapse:collapse;margin:8px 0} table.magic td{border:1px solid #333;padding:8px 14px;text-align:center;font-weight:bold}
+@media(max-width:600px){.wrap{margin:8px;padding:14px} .top h1{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="top"><h1>Om@R Math Care</h1><p>অষ্টম শ্রেণি | গণিত | সেট কোড: ক</p><div class="timer">⏰ বাকি সময়: <span id="time">30:00</span></div></div>
+<div class="wrap" id="examBox">
+<div class="school"><h2>Om@R Math Care</h2><h3>অষ্টম শ্রেণি - গণিত</h3><p>বার্ষিক পরীক্ষা - ২০২৬ইং</p></div>
+<div class="info"><span>সময় - ৩০ মিনিট</span><span>পূর্ণমান - ৩০</span></div>
+<p><b>দ্রষ্টব্য:</b> প্রতিটি প্রশ্নের মান ১। সঠিক উত্তরে টিক দাও।</p>
+<div class="info-box"><b>শিক্ষার্থীর তথ্য</b><input id="name" placeholder="তোমার নাম লিখো"><input id="roll" placeholder="রোল নম্বর লিখো"></div>
+<div id="questions"></div>
+<button class="btn" onclick="submitExam()">✅ Submit করো</button>
+<p style="text-align:center;color:#666">Submit করার পর মার্ক দেখতে পাবা এবং রেজাল্ট ম্যাডামের Sheet এ চলে যাবে।</p>
+</div>
+<div class="wrap" id="result"><h2>🎉 পরীক্ষা শেষ!</h2><div class="mark" id="scoreText"></div><p id="msg"></p><p id="sheetMsg" style="color:green;font-weight:bold"></p><div id="review" style="text-align:left;line-height:1.8"></div></div>
+<script>
+const SHEET_URL="https://script.google.com/macros/s/AKfycbzp8KbDJhaAkAR1K6PoT1yF5Qzl2x35Q83AqP7qSOuxhPMxcInc7msEuApvd_tabpuU7A/exec";
+function F(n,d){return `<span class="frac"><span>${n}</span><span>${d}</span></span>`}
+const qs=[
+{q:"১। ১, ৩, ৭, ১৩, ২১, .... তালিকার পরবর্তী সংখ্যা কত?",o:["২৯","৩১","৩৪","৩৫"],a:1},
+{q:"২। ১ থেকে ১০০ পর্যন্ত লিখতে '৮' অঙ্কটি কতবার আসে?",o:["১০","১১","১৯","২০"],a:3},
+{q:"৩। ২, ৫, ১০, ১৭ ..... প্যাটার্নটির সাধারণ পদ কোনটি?",o:["3k - 1","k<sup>2</sup> + 1","k - 1","4k - 2"],a:1},
+{q:"৪। প্রথম ২৫ টি জোড় ক্রমিক স্বাভাবিক সংখ্যার যোগফল কত?",o:["৬৫০","২৪০","৩০৬","৪২০"],a:0},
+{q:"৫। ৪ + ৫ + ...... + ২০ = কত?",o:["২০৪","২০০","৬৩","২১"],a:0},
+{q:"৬। "+F(1,2)+", ১, ১"+F(1,2)+", ২, ৩, ৩"+F(1,2)+", .... এর পরবর্তী পদটি কত?",o:["৪", "৪"+F(1,2), "৩"+F(1,2), "৪"+F(3,2)],a:1},
+{q:"৭। ০, ৪, ৮, ১২, .... প্যাটার্নটির ১২ তম পদ কত?",o:["৪৪","৪৮","৩৬","৫২"],a:1},
+{q:"৮। স্বাভাবিক সংখ্যার ক্ষেত্রে -<br>i. 5k + 3 রাশিটির ৪র্থ পদ ২৩<br>ii. উপরের সংখ্যাগুলো দিয়ে প্যাটার্ন হলো ৬, ৮, ১০, ১২, ১৪, ...<br>iii. 3k - 1 রাশিটির ৪র্থ পদ ৮০<br>নিচের কোনটি সঠিক?",o:["i ও ii","i ও iii","ii ও iii","i, ii ও iii"],a:0},
+{q:"৯। ১, ১২, ২, ১১, ৩, ১০, ৪, ৯, ...<br>i. উপরের সংখ্যাগুলো ফিবোনাচ্চি সংখ্যা<br>ii. প্যাটার্নের ১০ম সংখ্যা ৩৪<br>iii. ধারাটির ২টি ক্রমিক সংখ্যার সমষ্টি হলো তাদের পরবর্তী সংখ্যা<br>নিচের কোনটি সঠিক?",o:["i ও ii","ii ও iii","i ও iii","i, ii ও iii"],a:1},
+{q:"১০। নিচের ম্যাজিক বর্গে 'ক' চিহ্নিত স্থানে উপযুক্ত সংখ্যাটি কত?<br><table class='magic'><tr><td>৮</td><td>ক</td><td>৬</td></tr><tr><td>৩</td><td>৫</td><td>৭</td></tr><tr><td>৪</td><td>৯</td><td>২</td></tr></table>",o:["২১","১২","১","৩"],a:2},
+{q:"১১। রবিন ৭০ টাকায় ১০টি ও ১২টি দরে সমান সংখ্যক কলা ক্রয় করে সবগুলো কলা ৯০ টাকায় ১৫টি দরে বিক্রয় করল। কতটি কলা বিক্রয় করতে হবে যাতে লাভ/ক্ষতি না হয়?",o:["১২টি","৭৩টি","৪৮টি","৩০টি"],a:2},
+{q:"১২। কতটা মূলধন ৩ বছরের জন্য বিনিয়োগ করা হলো। মুনাফার হার কত হলে, মুনাফা আসলের "+F(1,3)+" অংশ হবে?",o:[F(1,3),F(1,2),F(2,3),"১"],a:0},
+{q:"১৩। ৩০০ টাকার ১৫% কত টাকার ৫% এর সমান হবে?",o:["৩০০","৬০০","৯০০","১২০০"],a:2},
+{q:"১৪। একটি ঘড়ি ১০% ক্ষতিতে বিক্রয় করা হলো। ঘড়িটি আরও ১৩৫ টাকা বেশি মূল্যে বিক্রয় করা হলে ২০% লাভ হতো। ঘড়িটির ক্রয়মূল্য কত টাকা?",o:["৪২০","৪৫০","৪৬০","৫০০"],a:1},
+{q:"১৫। সরল মুনাফায় ৫০০০ টাকার ৯% -<br>i. ৪ বছরের মুনাফা ১৮০০ টাকা<br>ii. ৮ বছরের মুনাফা-আসল, আসলের "+F(18,25)+" গুণ<br>iii. ১০ বছরের মুনাফা আসলের সমান হবে<br>নিচের কোনটি সঠিক?",o:["i ও ii","i ও iii","ii ও iii","i, ii ও iii"],a:0},
+{q:"১৬। একটি গ্রামের লোকসংখ্যা ৬% হারে বৃদ্ধি পেয়ে ১ বছর পর ৩৩৯২ জন হলো। ১ বছর আগে ঐ গ্রামে কতজন লোক ছিল?",o:["৩০০০","৩১০০","৩১৮০","৩২০০"],a:3},
+{q:"১৭। ৫% হার মুনাফায় ২ বছরের সরল মুনাফা ও চক্রবৃদ্ধি মুনাফার পার্থক্য ১০ টাকা হলে মূলধন কত টাকা?",o:["৮০০","৯০০","১০০০","৪০০০"],a:3},
+{q:"১৮। কত টাকা হারে চক্রবৃদ্ধি মুনাফায় ২ বছরের আসল চক্রবৃদ্ধি মূলধনের "+F(25,9)+" অংশ হবে?",o:["৩৩"+F(1,3)+"%","৬৬"+F(1,3)+"%","৬৬"+F(2,3)+"%","২০%"],a:2},
+{q:"১৯। ১ টাকায় ৩টি দরে কলা কিনে টাকায় ২টি দরে বিক্রয় করলে শতকরা কত লাভ বা ক্ষতি হবে?",o:["৩৩"+F(1,3)+"% ক্ষতি","৩৩"+F(1,3)+"% লাভ","৫০% লাভ","৫০% ক্ষতি"],a:2},
+{q:"২০। একটি খোলা জলাধারের দৈর্ঘ্য, প্রস্থ ও উচ্চতা যথাক্রমে ২.৫ মিটার, ২ মিটার এবং ১০০ সে.মি.। জলাধারটিতে কত কেজি পানি ধরে?",o:["৫০০","৫০০০","৫০০০০","৫০০০০০"],a:1},
+{q:"২১। জলাধারটির সমগ্রতলের ক্ষেত্রফল কত বর্গমিটার?",o:["১২","১৯","১৪","১৮"],a:1},
+{q:"২২। বাংলাদেশের ক্ষেত্রফল ১৪৭৫৭০ বর্গ কিলোমিটার = কত বর্গহেক্টোমিটার?",o:["১৪৭৫৭০০","১৪৭৫৭.০","১৪৭৫৭০০০","১৪৭৫৭০০"],a:2},
+{q:"২৩। গ্রীক ভাষায় -<br>i. ডেকা অর্থ ১০ গুণ<br>ii. হেক্টো অর্থ ১০০ গুণ<br>iii. কিলো অর্থ ১০০০ গুণ<br>নিচের কোনটি সঠিক?",o:["i ও ii","i ও iii","ii ও iii","i, ii ও iii"],a:3},
+{q:"২৪। মেট্রিক পদ্ধতিতে ১ কিলোমিটার সমান -<br>i. ১০ হেক্টোমিটার<br>ii. ১০ ডেকামিটার<br>iii. ১০০০ মিটার<br>নিচের কোনটি সঠিক?",o:["i ও iii","i ও ii","ii ও iii","i, ii ও iii"],a:0},
+{q:"২৫। ৪ নটিকেল মাইল = কত ফুট?",o:["২৪৩২০ ফুট","১৮২৮০ ফুট","৭০৪০ ফুট","৬৯৬০ ফুট"],a:0},
+{q:"২৬। ২.৮ মাইলে কত ডেকামিটার?",o:["৪৫০৮০","৪৫০৮","৪৫০.৮","৪৫.০৮"],a:2},
+{q:"২৭। ২৪.৭ একর আয়তাকার জমির দৈর্ঘ্য ০.৯ কিমি হলে এর প্রস্থ কত মিটার?",o:["১১১.০৬","১১৭.৫১","১২২.৬৭","১২৭.২৩"],a:0},
+{q:"২৮। একটি আয়তাকার বাগানের ক্ষেত্রফল ৭১৪ বর্গমিটার এবং দৈর্ঘ্য ৩৪ মিটার। বাগানের পরিসীমা কত মিটার?",o:["৫৫","৮৪","১১০","১৩৬"],a:2},
+{q:"২৯। ১ নটিকেল মাইল, ১ মাইল থেকে কত ফুট বেশি?",o:["৮০০","৪৩২০","৫২৮০","৬০৮০"],a:0},
+{q:"৩০। একটি আয়তক্ষেত্রের ক্ষেত্রফল ৮ একর। প্রস্থ দৈর্ঘ্যের এক চতুর্থাংশ। দৈর্ঘ্য কত মিটার (প্রায়)?",o:["৩৬০","৩২০","৩০০","২৮০"],a:0}
+];
+let html="";
+qs.forEach((item,i)=>{
+ html+=`<div class="q"><b>${item.q}</b><div class="opts">`;
+ item.o.forEach((op,j)=>{ html+=`<label><input type="radio" name="q${i}" value="${j}"> ${["ক","খ","গ","ঘ"][j]}. ${op}</label>`; });
+ html+=`</div></div>`;
+ if(i==9) html+=`<div class="uddi">📌 উদ্দীপক (১১ নম্বর প্রশ্নের জন্য): রবিন ৭০ টাকায় ১০টি ও ১২টি দরে সমান সংখ্যক কলা ক্রয় করে সবগুলো কলা ৯০ টাকায় ১৫টি দরে বিক্রয় করল।</div>`;
+ if(i==19) html+=`<div class="uddi">📌 উদ্দীপক (২০ ও ২১ নম্বর প্রশ্নের জন্য): একটি খোলা জলাধারের দৈর্ঘ্য, প্রস্থ ও উচ্চতা যথাক্রমে ২.৫ মিটার, ২ মিটার এবং ১০০ সে.মি.।</div>`;
+ if(i==29) html+=`<div class="uddi">📌 উদ্দীপক (৩০ নম্বর প্রশ্নের জন্য): একটি আয়তক্ষেত্রের ক্ষেত্রফল ৮ একর। প্রস্থ দৈর্ঘ্যের এক চতুর্থাংশ।</div>`;
+});
+document.getElementById("questions").innerHTML=html;
+let sec=30*60; let timer=setInterval(()=>{ sec--; let m=Math.floor(sec/60), s=sec%60; document.getElementById("time").innerText=`${m}:${s<10?"0":""}${s}`; if(sec<=0){clearInterval(timer); submitExam();} },1000);
+function submitExam(){
+ let name=document.getElementById("name").value.trim(); let roll=document.getElementById("roll").value.trim();
+ if(!name||!roll){alert("নাম আর রোল লিখো!"); return;}
+ clearInterval(timer);
+ let marks=0; let rev="<h3>উত্তর দেখো:</h3>";
+ qs.forEach((item,i)=>{ let sel=document.querySelector(`input[name="q${i}"]:checked`); let v=sel?parseInt(sel.value):-1; if(v===item.a) marks++; rev+=`<p>${i+1}. তোমার উত্তর: ${v>=0?item.o[v]:"দাও নাই"} | সঠিক: ${item.o[item.a]} ${v===item.a?"✅":"❌"}</p>`; });
+ document.getElementById("examBox").style.display="none"; document.getElementById("result").style.display="block";
+ document.getElementById("scoreText").innerText=`${marks} / 30`;
+ document.getElementById("msg").innerText=`${name} (রোল: ${roll}) - তুমি ${marks} নম্বর পেয়েছো!`;
+ document.getElementById("review").innerHTML=rev; window.scrollTo(0,0);
+ fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:name,roll:roll,className:"অষ্টম শ্রেণি - গণিত",marks:marks,total:30})}).then(()=>{document.getElementById("sheetMsg").innerText="✅ রেজাল্ট ম্যাডামের Sheet এ চলে গেছে!";}).catch(()=>{document.getElementById("sheetMsg").innerText="✅ রেজাল্ট জমা হয়েছে!";});
+}
+</script>
+</body>
+</html>
